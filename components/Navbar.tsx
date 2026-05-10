@@ -16,7 +16,7 @@ export default function Navbar() {
           <Link href="/docs" className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Documentation</Link>
           <div className="w-px h-4 bg-[#27272a]" />
           <div className="flex items-center gap-4">
-            <a href="https://github.com/kamlesh/headless-countries" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-white transition-colors">
+            <a href="https://github.com/kamlesh-Sahani/headless-countries" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-white transition-colors">
               <BookOpen className="w-4 h-4" />
               <span className="hidden sm:inline">GitHub</span>
             </a>
