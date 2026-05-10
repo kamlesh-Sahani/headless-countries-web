@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #09090b;
+  --foreground: #fafafa;
+  --primary: #ffffff;
+  --primary-hover: #e4e4e7;
+  --border: #27272a;
+  --muted: #18181b;
+  --sidebar: #09090b;
+  --accent: #3b82f6;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+@layer utilities {
+  .glass-card {
+    background: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(to right, #3b82f6, #8b5cf6);
+  }
+  
+  .premium-shadow {
+    box-shadow: 0 4px 24px -6px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Custom UI Components */
+.input-base {
+  background: var(--background);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  width: 100%;
+  transition: all 0.2s ease;
+  outline: none;
+}
+.input-base:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* Markdown Styles - Vercel Like */
+.markdown {
+  max-w: 65ch;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+.markdown h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.05em; margin-bottom: 0.5rem; color: var(--foreground); }
+.markdown .subtitle { font-size: 1.25rem; color: var(--foreground); opacity: 0.7; margin-bottom: 3rem; }
+.markdown h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.025em; margin-top: 3rem; margin-bottom: 1.25rem; color: var(--foreground); border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+.markdown h3 { font-size: 1.25rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: var(--foreground); }
+.markdown p { margin-bottom: 1.5rem; color: var(--foreground); opacity: 0.85; }
+.markdown ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; color: var(--foreground); opacity: 0.85; }
+.markdown li { margin-bottom: 0.5rem; }
+.markdown strong { color: var(--foreground); font-weight: 600; opacity: 1; }
+.markdown code { 
+  background: var(--muted); 
+  padding: 0.2em 0.4em; 
+  border-radius: 6px; 
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em; 
+  border: 1px solid var(--border);
+}
+.markdown pre code { background: transparent; padding: 0; border: none; color: #e2e8f0; font-size: 0.9em; }
+.markdown pre { 
+  background: #000000; 
+  border-radius: 12px; 
+  border: 1px solid var(--border); 
+  padding: 1.25rem; 
+  overflow-x: auto; 
+  margin-top: 1rem;
+  margin-bottom: 2rem; 
+}
+.markdown a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.markdown a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.markdown hr { border-color: var(--border); margin: 3rem 0; }
