@@ -11,7 +11,7 @@
   "dependencies": {
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
-    "headless-countries": "file:..",
+    "headless-countries": "^1.0.0",
     "lucide-react": "^1.14.0",
     "next": "16.2.6",
     "prism-react-renderer": "^2.4.1",
